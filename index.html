@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — MediaGrabber Chrome Extension</title>
+  <style>
+    :root {
+      --bg: #0a0c0d;
+      --surface: #111415;
+      --border: #1f2524;
+      --text: #eef2f0;
+      --text-2: #9ba6a1;
+      --accent: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 156, 101, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 28px; color: var(--text-2); font-size: 14px; }
+    h2 { margin: 28px 0 10px; font-size: 18px; color: var(--accent); }
+    p, li { color: #d3dcd8; font-size: 15px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #0a0c0d;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #a7f3d0;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang-jump {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">100% Local Processing · Zero Tracking</div>
+    <h1>MediaGrabber Privacy Policy</h1>
+    <p class="meta">Effective Date: 2026-12-08 · Contact: <a href="mailto:plainkit.studio@gmail.com">plainkit.studio@gmail.com</a></p>
+
+    <div class="lang-jump">
+      <a href="#en">English</a>
+      <span>·</span>
+      <a href="#zh-hant">繁體中文</a>
+    </div>
+
+    <section id="en">
+      <h2>1. Core Privacy Commitment</h2>
+      <p>
+        <strong>MediaGrabber</strong> is a local-only Chrome extension designed to help you inspect, filter, and download loaded images and direct MP4/WebM videos from the active browser tab.
+        We do not operate a collection server or send browsing history, scanned URL lists, or downloaded files to the developer or analytics services. Media files are requested directly from their original websites as needed for previews and downloads.
+      </p>
+
+      <h2>2. Data Processing & Local Storage</h2>
+      <ul>
+        <li><strong>On-Demand Scanning Only:</strong> MediaGrabber only inspects the active tab after you manually click the "Scan" button. It does not run background trackers or passive site-wide scraping scripts.</li>
+        <li><strong>Local Packaging & Downloads:</strong> All media validation, ZIP creation, and file saving occur 100% locally inside your browser.</li>
+        <li><strong>Local Preferences:</strong> Your UI language preference, download mode preference, and (if you choose one) your custom local folder handle are stored strictly on your device using browser <code>localStorage</code> and <code>IndexedDB</code>.</li>
+      </ul>
+
+      <h2>3. Permissions Explained</h2>
+      <ul>
+        <li><code>activeTab</code> &amp; <code>scripting</code>: Inject the on-demand page scanner into the active tab only when you click Scan.</li>
+        <li><code>tabs</code>: Read the active tab's URL/title to detect restricted pages (such as <code>chrome://</code>) and display clear status information.</li>
+        <li><code>sidePanel</code>: Display the MediaGrabber workspace in Chrome's Side Panel.</li>
+        <li><code>downloads</code>: Save downloaded media files or locally built ZIP archives to Chrome's Downloads folder.</li>
+        <li><code>optional_host_permissions</code> (<code>http://*/*</code>, <code>https://*/*</code>): MediaGrabber does <strong>not</strong> request permanent access to all websites. Optional per-site access is requested only when you explicitly choose to fetch cross-origin media or re-scan after switching tabs, and you can revoke any granted site at any time inside the extension's Language &amp; Permissions panel.</li>
+        <li><code>declarativeNetRequestWithHostAccess</code>: Temporarily attaches the active page's <code>Referer</code> header strictly for extension-initiated media fetches on user-authorized hosts so servers that require a page Referer serve the file normally. Temporary rules are removed when the operation finishes normally; closing the panel or browser during an operation can interrupt cleanup. Rules do not persist across browser sessions.</li>
+      </ul>
+
+      <h2>4. Network Requests &amp; Limited Use</h2>
+      <p>Previews and downloads contact the source website or media host. Those servers receive your IP address, the requested media URL, and normal request metadata. Requests may include existing site session cookies and the source page URL as a Referer header where required for a user-initiated download. MediaGrabber does not read or export cookie values. These requests are governed by the source website's policies.</p>
+      <p>MediaGrabber uses browsing and website information only to provide its single purpose of discovering, previewing, and saving user-selected media. Its use of this information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. We do not use it for advertising, profiling, or unrelated purposes.</p>
+      <h2>5. External Links (Voluntary Support &amp; Bug Reports)</h2>
+      <p>
+        MediaGrabber includes optional links to an official PayPal checkout page (for voluntary tips) and email links (<code>mailto:</code> / Gmail compose) for bug reports. These external pages are opened only when you explicitly click them and are governed by their respective privacy policies.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or MediaGrabber, please contact us at
+        <a href="mailto:plainkit.studio@gmail.com">plainkit.studio@gmail.com</a>.
+      </p>
+    </section>
+
+    <hr>
+
+    <section id="zh-hant" lang="zh-Hant">
+      <h2>隱私權政策（繁體中文）</h2>
+      <p>
+        <strong>MediaGrabber</strong> 是一款 100% 純本機執行的 Chrome 擴充功能，協助使用者整理、篩選並下載目前網頁已載入的圖片與直接 MP4／WebM 影片。
+        開發者不設資料收集伺服器，也不會將瀏覽紀錄、掃描網址清單或媒體檔案傳送給開發者或分析服務。預覽與下載會直接向原網站或媒體主機發出請求。
+      </p>
+      <ul>
+        <li><strong>僅在使用者主動點擊時掃描</strong>：MediaGrabber 不會在背景偷偷監控網頁；僅在您點擊「掃描頁面」時讀取目前分頁的媒體清單。</li>
+        <li><strong>來源網站請求</strong>：預覽與下載時，來源主機會收到 IP 位址、媒體網址及一般請求資訊；請求可能使用既有的網站登入工作階段 Cookie，並在下載需要時附上來源頁面網址作為 Referer。本擴充功能不讀取或匯出 Cookie 值。來源網站的隱私政策適用於這些請求。</li>
+        <li><strong>用途限制</strong>：網站與瀏覽資訊僅用於探索、預覽與保存使用者選取的素材，遵守 Chrome Web Store User Data Policy（含 Limited Use），不用於廣告、剖析或其他無關用途。</li>
+        <li><strong>全程本機處理</strong>：檔案驗證、本機 ZIP 打包與檔案寫入均完全在您的裝置內執行。</li>
+        <li><strong>僅於本機儲存設定</strong>：介面語言偏好、下載位置設定與自訂電腦資料夾授權控制代碼僅存於本機瀏覽器的 <code>localStorage</code> 與 <code>IndexedDB</code>，不會同步或外傳。</li>
+        <li><strong>最低權限原則</strong>：本擴充功能不要求常駐所有網站權限；僅在您需要存取跨網域素材時才針對單一網站詢問按需授權，且隨時可在擴充內「語言與權限」面板一鍵移除授權。</li>
+        <li><strong>外部連結</strong>：擴充內提供的 PayPal 贊助連結與問題回報信箱（<a href="mailto:plainkit.studio@gmail.com">plainkit.studio@gmail.com</a>）皆僅在您主動點擊時才會開啟。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
